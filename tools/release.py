@@ -4,24 +4,22 @@
     python tools/release.py 1.1.1                     # 修订号，缺陷修复
     python tools/release.py 1.2.0                     # 次版本号，新增功能或内容
     python tools/release.py 2.0.0 --dry-run           # 只检查不执行
-    python tools/release.py 1.0.0 --project science-atlas   # 指定项目
 
 它会依次完成：
 1. 校验版本号合法，并检查与当前版本的关系（必须是递增）
 2. 把 appVersion / appVersionCode 写进 build.gradle.kts
 3. 同步 VERSION 文件
-4. 构建 release APK，产物落在 <项目>/dist/<产物前缀>-v<版本>.apk
+4. 构建 release APK，产物落在 dist/<产物前缀>-v<版本>.apk
 5. 提交并打 annotated tag
 6. 创建 GitHub Release 并上传 APK
 
 **纪律**：已发布的版本不允许覆盖。每次发版都升版本号，
 versionCode 同步递增，否则 Android 不会把新包识别为升级。
 
-多项目说明
-----------
-仓库里有多个可发版的 Android 项目，清单见 ``tools/projects.py``。
-默认操作 history-atlas（保持既有行为不变），
-``--project <key>`` 可切到别的项目。
+项目说明
+--------
+仓库里的可发版 Android 项目清单见 ``tools/projects.py``。
+当前仓库只有科学图鉴一个项目，不带 ``--project`` 时即操作它。
 """
 import argparse
 import io
@@ -37,8 +35,8 @@ from projects import PROJECTS, ROOT, get_project, read_text, tag_for  # noqa: E4
 
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
-# 默认项目：保持历史行为——不带 --project 时操作 history-atlas。
-DEFAULT_PROJECT = "history-atlas"
+# 默认项目：仓库里只有一个可发版项目，不带 --project 时即操作它。
+DEFAULT_PROJECT = "science-atlas"
 
 
 def run(cmd, cwd=ROOT, capture=True):

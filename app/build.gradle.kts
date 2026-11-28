@@ -99,7 +99,7 @@ dependencies {
 }
 
 /**
- * 把仓库根目录 `data-science/` 下的 JSON 同步到 assets。
+ * 把仓库根目录 `data/` 下的 JSON 同步到 assets。
  *
  * 用法：
  *   .\gradlew.bat :app:syncData
@@ -109,7 +109,7 @@ dependencies {
  */
 val syncData by tasks.registering(Copy::class) {
     group = "build"
-    description = "把 <repo>/data-science/*.json 复制到 app/src/main/assets/data/"
+    description = "把 <repo>/data/*.json 复制到 app/src/main/assets/data/"
 
     // 可通过 -PsyncDataSource=<dir> / -PsyncDataTarget=<dir> 覆盖
     //
@@ -120,7 +120,7 @@ val syncData by tasks.registering(Copy::class) {
     // 表现就是「源数据明明存在，syncData 却一直跳过」。
     val dataSourceDir = (project.findProperty("syncDataSource") as String?)
         ?.let { file(it) }
-        ?: rootProject.layout.projectDirectory.dir("../data-science").asFile
+        ?: rootProject.layout.projectDirectory.dir("data").asFile
     val dataTargetDir = (project.findProperty("syncDataTarget") as String?)
         ?.let { file(it) }
         ?: layout.projectDirectory.dir("src/main/assets/data").asFile

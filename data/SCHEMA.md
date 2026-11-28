@@ -34,10 +34,10 @@
 
 | scope | 学科 | 对应数据文件 |
 |---|---|---|
-| `geo` | 地理 | `data-science/geo.json` |
-| `astro` | 天文学 | `data-science/astro.json` |
-| `physics` | 物理学 | `data-science/physics.json` |
-| `chem` | 化学 | `data-science/chem.json` |
+| `geo` | 地理 | `data/geo.json` |
+| `astro` | 天文学 | `data/astro.json` |
+| `physics` | 物理学 | `data/physics.json` |
+| `chem` | 化学 | `data/chem.json` |
 
 **三个数组通过 `id` 互相引用（单向引用，避免循环结构）：**
 

@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 /**
  * 数据契约 v1 的顶层对象。
  *
- * 对应 `data-science/SCHEMA.md` §1：
+ * 对应 `data/SCHEMA.md` §1：
  * ```json
  * { "version": 1, "scope": "geo", "periods": [...], "events": [...], "figures": [...] }
  * ```

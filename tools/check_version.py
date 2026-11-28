@@ -3,8 +3,8 @@
 任何一项不一致都会以非零退出码失败，可挂到 CI 或本地提交前钩子上。
 
 用法：
-    python tools/check_version.py                      # 检查所有项目
-    python tools/check_version.py --project history-atlas   # 只检查某一个
+    python tools/check_version.py                      # 检查本项目
+    python tools/check_version.py --project science-atlas   # 指定项目
     python tools/check_version.py --local             # 只检查仓库内可验证的部分
     python tools/check_version.py --strict            # Release 资产 digest 不一致算错误
     python tools/check_version.py --since v1.1.0      # 检查某版本以来是否有未发布的改动

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""自然科学图鉴数据校验器（data-science/*.json）。
+"""自然科学图鉴数据校验器（data/*.json）。
 
 遵循 data/SCHEMA.md 数据契约 v1，但允许 scope 取 "physics" / "chem"。
 
 用法:
-    python tools/sci_content/validate_sci.py data-science/physics.json data-science/chemistry.json
+    python tools/sci_content/validate_sci.py data/physics.json data/chemistry.json
 
 校验项：
   - 顶层结构 version / scope / periods / events / figures
@@ -51,7 +51,7 @@ PERIOD_COLOR_KEYS = {
     "renaissance", "earlymodern", "contemporary",
 }
 
-# data-science/SCHEMA.md §6：每个学科各自的色系
+# data/SCHEMA.md §6：每个学科各自的色系
 PHY_COLOR_KEYS = {
     "phy-classical", "phy-thermo", "phy-em", "phy-wave", "phy-quantum",
     "phy-relativity", "phy-nuclear", "phy-particle", "phy-condensed", "phy-astro",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-把 data-science/*.json 里的 colorKey 从「通用历史色」翻译为「学科专属色」。
+把 data/*.json 里的 colorKey 从「通用历史色」翻译为「学科专属色」。
 
 背景
 ----
@@ -32,7 +32,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-DATA_DIR = os.path.join(ROOT, "data-science")
+DATA_DIR = os.path.join(ROOT, "data")
 
 # ---------------------------------------------------------------------------
 # 语义关键词 → 学科色键

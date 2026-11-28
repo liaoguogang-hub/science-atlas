@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 data-science/geo.json —— 地理学科离线科普数据（契约 SCHEMA v1）。
+"""生成 data/geo.json —— 地理学科离线科普数据（契约 SCHEMA v1）。
 
 用法:
     python tools/sci_content/gen_geo.py
 
 输出:
-    data-science/geo.json  (scope = "geo")
+    data/geo.json  (scope = "geo")
 
 设计说明:
 - periods 用两到三层树: 顶层分期(带"编年主干"标签) -> 子分期。
@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "data-science" / "geo.json"
+OUT = ROOT / "data" / "geo.json"
 
 # ---------------------------------------------------------------------------
 # periods

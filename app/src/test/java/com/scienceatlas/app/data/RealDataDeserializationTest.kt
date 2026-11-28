@@ -30,14 +30,14 @@ class RealDataDeserializationTest {
     }
 
     private fun dataDir(): File {
-        // 测试的工作目录是 app/，数据在仓库根的 data-science/
+        // 测试的工作目录是 app/，数据在仓库根的 data/
         val candidates = listOf(
-            File("../../data-science"),
-            File("../data-science"),
-            File("data-science"),
+            File("../data"),
+            File("../data"),
+            File("data"),
         )
         return candidates.firstOrNull { it.isDirectory }
-            ?: error("找不到 data-science 目录，已尝试：${candidates.map { it.absolutePath }}")
+            ?: error("找不到 data 目录，已尝试：${candidates.map { it.absolutePath }}")
     }
 
     private fun load(name: String): ScienceDataset {

@@ -4,7 +4,7 @@
 
 ## 版本管理约定
 
-- **单一来源**：版本号只写在 `science-atlas/app/build.gradle.kts` 顶部的
+- **单一来源**：版本号只写在 `app/build.gradle.kts` 顶部的
   `appVersion` 与 `appVersionCode`，`VERSION` 文件、dist 产物名与 Release 标签都由它派生
 - **versionCode 必须递增**：否则 Android 不会把新包识别为升级，已安装旧版的用户收不到更新
 - **每次发布固定三步**：改版本号 → 构建 → 打 tag 并发 Release，资产随 tag 一起冻结
@@ -12,22 +12,16 @@
 - 版本号含义：主版本号变动表示数据格式或架构不兼容；次版本号表示新增功能或内容；
   修订号表示缺陷修复
 
-### 与历史图鉴的版本号相互独立
+### 本仓库的版本号命名空间
 
-本仓库同时维护两个可发版的 Android 项目，各有独立的版本号、VERSION 文件、
-CHANGELOG 与 git tag：
+本仓库只维护一个可发版的 Android 项目（科学图鉴）。tag 带 `science-atlas-` 前缀，
+是为了与历史图鉴（独立仓库，tag 为裸 `v1.1.5`）的版本号互不干扰。
 
-| 项目 | 版本文件 | CHANGELOG | tag 前缀 |
-|---|---|---|---|
-| 历史图鉴 `history-atlas` | `VERSION` | `CHANGELOG.md` | `v1.1.5`（无前缀，历史沿用） |
-| 科学图鉴 `science-atlas` | `science-atlas/VERSION` | `science-atlas/CHANGELOG.md` | `science-atlas-v1.0.0` |
-
-tag 带项目前缀是为了让两个项目的版本号互不抢同一个 tag。
-发版用同一套工具，靠 `--project` 切换：
+发版与自查用同一套工具：
 
 ```powershell
-python tools\release.py 1.0.0 --project science-atlas
-python tools\check_version.py --project science-atlas
+python tools\release.py 1.0.0
+python tools\check_version.py
 ```
 
 ---
@@ -97,7 +91,7 @@ python tools\check_version.py --project science-atlas
 
 ### 问题
 
-`science-atlas/gradlew` 在 git 中的文件模式是 `100644`（无可执行位），因此在
+`gradlew` 在 git 中的文件模式是 `100644`（无可执行位），因此在
 Linux、macOS 或 CI（Ubuntu）上执行 `./gradlew` 会直接报
 `Permission denied` 并以退出码 126 失败。Windows 上用 `gradlew.bat` 不受影响，
 所以本地一直没暴露。
@@ -107,7 +101,7 @@ Linux、macOS 或 CI（Ubuntu）上执行 `./gradlew` 会直接报
 
 ### 修复
 
-把 `science-atlas/gradlew` 的 git 文件模式改为 `100755`，与 `history-atlas/gradlew`
+把 `gradlew` 的 git 文件模式改为 `100755`，与 `history-atlas/gradlew`
 保持一致。
 
 ### 验证
@@ -144,7 +138,7 @@ Linux、macOS 或 CI（Ubuntu）上执行 `./gradlew` 会直接报
 - **化学**：炼金术与早期化学、原子论与道尔顿、周期表时代、有机化学时代、
   电化学与工业化学、结构化学与生物化学、现代化学与新材料
 
-数据契约见 [`data-science/SCHEMA.md`](../data-science/SCHEMA.md)，
+数据契约见 [`data/SCHEMA.md`](../data/SCHEMA.md)，
 数据由 `tools/sci_content/gen_*.py` 生成，可复现可修改。
 
 ### 功能

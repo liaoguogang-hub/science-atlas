@@ -1,14 +1,11 @@
 name: 版本与内容校验
 
 # 这个工作流的作用是「挡住没升版本的改动」。
-# 规则：只要 main 分支上有提交领先于该项目的最新版本 tag，
+# 规则：只要 main 分支上有提交领先于科学图鉴的最新版本 tag，
 # 就说明有代码或数据改了但没发版——CI 失败，逼着补发一个版本。
 #
 # 之所以不直接在 push 时构建 APK：APK 体积大、构建慢，
 # 发版由 tools/release.py 统一负责，CI 只做守门。
-#
-# 多项目：仓库里有 history-atlas 与 science-atlas 两个可发版的 App，
-# 各自独立维护版本号与 tag（清单见 tools/projects.py）。
 
 on:
   push:
@@ -33,47 +30,37 @@ jobs:
       - name: 检查版本号、CHANGELOG、tag、Release 资产是否一致
         run: python tools/check_version.py
 
-      # 每个项目各自比一次：两个项目的 tag 命名空间不同
-      # （history-atlas 用裸 v1.1.5，science-atlas 用 science-atlas-v1.0.0），
-      # 不能共用一次比较。
-      #
-      # 只统计「与该项目相关」的提交：改了 history-atlas 的代码或数据，
-      # 才要求它发版；只加了 science-atlas 不该拖累前者。
-      # tools/ 是多项目共享的，两边都不算。
+      # 只统计「与本项目相关」的提交：改了 app/ 或 data/ 的代码或数据，
+      # 才要求发版；只改文档不该逼着升版本号。
       - name: 检查是否有未发布的改动
         run: |
           set -e
-          check_unpublished() {
-            PROJECT_KEY="$1"
-            TAG_PATTERN="$2"
-            CHANGE_PATTERN="$3"
-            echo "=== $PROJECT_KEY ==="
+          PROJECT_KEY="science-atlas"
+          TAG_PATTERN="science-atlas-v*"
+          CHANGE_PATTERN="app/ data/"
+          echo "=== $PROJECT_KEY ==="
 
-            LATEST_TAG=$(git tag --list "$TAG_PATTERN" --sort=-v:refname | head -n 1)
-            if [ -z "$LATEST_TAG" ]; then
-              echo "::error::$PROJECT_KEY 没有任何版本 tag"
-              exit 1
-            fi
-            echo "最新版本 tag：$LATEST_TAG"
+          LATEST_TAG=$(git tag --list "$TAG_PATTERN" --sort=-v:refname | head -n 1)
+          if [ -z "$LATEST_TAG" ]; then
+            echo "::error::$PROJECT_KEY 没有任何版本 tag"
+            exit 1
+          fi
+          echo "最新版本 tag：$LATEST_TAG"
 
-            # 列出「该 tag 之后、且改动了本项目文件」的提交
-            AHEAD=$(git log --format='%H' "$LATEST_TAG"..HEAD -- \
-                    "$CHANGE_PATTERN" | wc -l)
-            echo "与本项目相关的未发布提交数：$AHEAD"
-            if [ "$AHEAD" -gt 0 ]; then
-              echo ""
-              echo "::error::$PROJECT_KEY 有 $AHEAD 个相关提交尚未发布。"
-              echo "内容有变更就必须升版本号并发版："
-              echo "  python tools/release.py <新版本号> --project $PROJECT_KEY"
-              echo "详见 CHANGELOG.md 开头的「版本管理约定」。"
-              git log --oneline "$LATEST_TAG"..HEAD -- "$CHANGE_PATTERN"
-              exit 1
-            fi
-            echo "本项目无未发布的相关改动"
-          }
-
-          check_unpublished "history-atlas" 'v*' 'history-atlas/ data/'
-          check_unpublished "science-atlas" 'science-atlas-v*' 'science-atlas/ data-science/'
+          # 列出「该 tag 之后、且改动了本项目文件」的提交
+          AHEAD=$(git log --format="%H" "$LATEST_TAG"..HEAD -- \
+                  "$CHANGE_PATTERN" | wc -l)
+          echo "与本项目相关的未发布提交数：$AHEAD"
+          if [ "$AHEAD" -gt 0 ]; then
+            echo ""
+            echo "::error::$PROJECT_KEY 有 $AHEAD 个相关提交尚未发布。"
+            echo "内容有变更就必须升版本号并发版："
+            echo "  python tools/release.py <新版本号>"
+            echo "详见 CHANGELOG.md 开头的「版本管理约定」。"
+            git log --oneline "$LATEST_TAG"..HEAD -- "$CHANGE_PATTERN"
+            exit 1
+          fi
+          echo "本项目无未发布的相关改动"
 
   build:
     name: 构建验证
@@ -94,8 +81,7 @@ jobs:
 
       - name: 准备 SDK 路径
         run: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" >> history-atlas/local.properties
-          echo "sdk.dir=$ANDROID_SDK_ROOT" >> science-atlas/local.properties
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> local.properties
 
       # 这里只校验数据。版本一致性由上面的 check-version 作业独占，
       # 不在本作业重复执行 check_version.py，原因有二：
@@ -105,33 +91,18 @@ jobs:
       #      调用只会静默降级成一条误导性的警告
       - name: 校验数据
         run: |
-          python tools/build_data.py
-          python tools/sci_content/validate_sci.py data-science/physics.json data-science/chem.json
-          python tools/sci_content/validate_geo_astro.py data-science/geo.json data-science/astro.json
+          python tools/sci_content/validate_sci.py data/physics.json data/chem.json
+          python tools/sci_content/validate_geo_astro.py data/geo.json data/astro.json
 
       - name: 单元测试
-        run: |
-          cd history-atlas && ./gradlew :app:testReleaseUnitTest
-          cd ../science-atlas && ./gradlew :app:testReleaseUnitTest
+        run: ./gradlew :app:testReleaseUnitTest
 
-      - name: 构建 release APK（历史图鉴）
-        working-directory: history-atlas
-        run: ./gradlew :app:assembleRelease
-
-      - name: 构建 release APK（科学图鉴）
-        working-directory: science-atlas
+      - name: 构建 release APK
         run: ./gradlew :app:assembleRelease
 
       - name: 上传 APK
         uses: actions/upload-artifact@v4
         with:
-          name: HistoryAtlas-apk
-          path: history-atlas/dist/*.apk
-          if-no-files-found: error
-
-      - name: 上传 APK（科学图鉴）
-        uses: actions/upload-artifact@v4
-        with:
           name: ScienceAtlas-apk
-          path: science-atlas/dist/*.apk
+          path: dist/*.apk
           if-no-files-found: error

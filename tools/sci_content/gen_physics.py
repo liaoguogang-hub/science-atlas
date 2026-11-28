@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 data-science/physics.json —— 自然科学图鉴「物理学」学科数据。
+"""生成 data/physics.json —— 自然科学图鉴「物理学」学科数据。
 
 遵循 data/SCHEMA.md 数据契约 v1（顶层 version/scope/periods/events/figures）。
 scope = "physics"。
@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 SCOPE = "physics"
-OUT = Path(__file__).resolve().parents[2] / "data-science" / "physics.json"
+OUT = Path(__file__).resolve().parents[2] / "data" / "physics.json"
 
 P = "phy-"
 E = "ev-phy-"

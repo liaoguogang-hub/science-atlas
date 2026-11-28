@@ -24,7 +24,7 @@ class AxisViewportCalculatorTest {
     private val canvasWidth = 1080f
 
     private fun loadYears(file: String): List<Long> {
-        val f = File("../../data-science/$file")
+        val f = File("../data/$file")
         assertTrue(f.isFile, "找不到数据文件：${f.absolutePath}")
         val json = kotlinx.serialization.json.Json {
             ignoreUnknownKeys = true

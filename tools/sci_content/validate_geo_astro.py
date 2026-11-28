@@ -3,7 +3,7 @@
 """自然科学数据文件校验器（SCHEMA v1 扩展，支持多学科 scope）。
 
 用法:
-    python tools/sci_content/validate_geo_astro.py data-science/geo.json data-science/astro.json
+    python tools/sci_content/validate_geo_astro.py data/geo.json data/astro.json
 
 说明:
     本脚本与 tools/sci_content/validate_sci.py 并存, 后者由物理/化学学科使用。
@@ -43,7 +43,7 @@ PERIOD_COLOR_KEYS = {
     "yuan", "pink", "qing", "gray", "modern", "purple",
     "prehistory", "mesopotamia", "india", "greece", "rome", "medieval",
     "renaissance", "earlymodern", "contemporary",
-    # 自然科学学科色系（data-science/SCHEMA.md §6）
+    # 自然科学学科色系（data/SCHEMA.md §6）
     "geo-deep", "geo-river", "geo-coast", "geo-ocean", "geo-plain",
     "geo-volcano", "geo-mountain", "geo-karst", "geo-desert", "geo-polar",
     "astro-deep", "astro-galaxy", "astro-solar", "astro-telescope",

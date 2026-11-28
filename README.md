@@ -3,7 +3,7 @@
 > 地理 · 天文 · 物理 · 化学 —— 四门自然科学，一条时间线。
 > 纯离线 Android App，无网络权限，内容随应用打包。
 
-本项目模仿 [`history-atlas`](../history-atlas)（历史图鉴）的架构与视觉语言，
+本项目的架构与视觉语言参照 [历史图鉴](https://github.com/liaoguogang-hub/history-atlas)，
 把「朝代 / 历史事件 / 人物」三组实体映射为自然科学语境下的
 「**分期 / 发现事件 / 科学家**」。
 
@@ -36,7 +36,7 @@
 ## 2. 架构
 
 ```
-science-atlas/
+science-atlas/   ← 仓库根即 App 根
 ├── app/src/main/java/com/scienceatlas/app/
 │   ├── MainActivity.kt              单 Activity 入口
 │   ├── data/
@@ -49,7 +49,7 @@ science-atlas/
 │       ├── screens/                  10 个页面
 │       └── theme/                    配色 / 排版 / 形状
 ├── app/src/test/                     47 个单元测试（纯 JVM）
-├── data-science/                     ← 数据源（由 syncData 任务同步进 assets）
+├── data/                     ← 数据源（由 syncData 任务同步进 assets）
 │   ├── SCHEMA.md                     数据契约
 │   ├── geo.json  astro.json  physics.json  chem.json
 └── tools/sci_content/                数据生成与校验脚本
@@ -79,7 +79,7 @@ compileSdk 35 / minSdk 24 / targetSdk 35
 
 ### 数据同步
 
-`syncData` 任务在每次 `preBuild` 前把 `data-science/*.json` 复制到
+`syncData` 任务在每次 `preBuild` 前把 `data/*.json` 复制到
 `app/src/main/assets/data/`。源文件缺失时**只警告并跳过**，不会让构建失败。
 
 ```powershell
@@ -92,7 +92,7 @@ compileSdk 35 / minSdk 24 / targetSdk 35
 
 ## 4. 数据契约
 
-详见 [`data-science/SCHEMA.md`](../data-science/SCHEMA.md)。
+详见 [`data/SCHEMA.md`](../data/SCHEMA.md)。
 
 要点：
 - 顶层 `version` / `scope` / `periods` / `events` / `figures`
@@ -108,9 +108,9 @@ python tools\sci_content\validate_sci.py
 
 ---
 
-## 5. 与 history-atlas 的差异
+## 5. 与历史图鉴的差异
 
-| 方面 | history-atlas | science-atlas |
+| 方面 | 历史图鉴 | 科学图鉴 |
 |---|---|---|
 | 分支 | 中国史 / 世界史 | 地理 / 天文 / 物理 / 化学 |
 | `period` 语义 | 朝代 | 分期 / 理论体系 / 尺度层级 |
@@ -123,9 +123,9 @@ python tools\sci_content\validate_sci.py
 
 ### 修复的上游缺陷
 
-`history-atlas` 的 `splitByChronology` 中，`wrappers + rest` 会让上位分期被**处理两次**
+历史图鉴的 `splitByChronology` 中，`wrappers + rest` 会让上位分期被**处理两次**
 ——先进主干、再因与自己冲突被踢进补充组，最终同时出现在两组里。
-该缺陷使 `history-atlas` 自身的 5 个单元测试失败。
+该缺陷使历史图鉴自身的 5 个单元测试失败。
 
 本项目改为：被完全包裹的分期显式归入补充组，候选序列去重后只处理一次，
 并新增 `同一分期不会同时出现在两组` 回归测试。47 个测试全部通过。

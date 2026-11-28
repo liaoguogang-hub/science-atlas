@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 data-science/chem.json —— 自然科学图鉴「化学」学科数据。
+"""生成 data/chem.json —— 自然科学图鉴「化学」学科数据。
 
 遵循 data/SCHEMA.md 数据契约 v1（顶层 version/scope/periods/events/figures）。
 scope = "chem"。
@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 SCOPE = "chem"
-OUT = Path(__file__).resolve().parents[2] / "data-science" / "chem.json"
+OUT = Path(__file__).resolve().parents[2] / "data" / "chem.json"
 
 P = "chem-"
 E = "ev-chem-"
